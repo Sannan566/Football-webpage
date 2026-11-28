@@ -1,0 +1,447 @@
+
+/* 
+
+
+
+
+  1. Basic reset
+  2. Header (logo, menu, search)
+  3. Hero (home ka bara section)
+  4. Numbers strip
+  5. Page layout
+  6. Grids (columns)
+  7. Category tiles
+  8. Cards (products + players)
+  9. Search message + footer
+  12. Product links + detail page
+  ========================================================= */
+
+
+
+*{
+  box-sizing:border-box;      
+  margin:0;                   
+  padding:0;                  
+}
+body{
+  background:#090B0F;         
+  color:#F4F6FA;              /* deafult color hy ae ful body ka */
+  font-family:Arial,sans-serif; 
+  line-height:1.6;
+}
+a{
+  color:inherit;              
+  text-decoration:none;       /* link ki underline hatane ke lie use kra hy */
+}
+img{
+
+  width:100%;                 /* img apne div ki puri width lega */
+}
+h1,h2,h3{                     /* teeno heading ek saath */
+  font-family:"Barlow Condensed"; /* heading ka font (na mile to sans-serif) */
+  text-transform:uppercase;   /* headings ke saare letters BADE */
+  line-height:1.05;            /* heading ki lines paas paas */
+}
+small{
+  font-size:15px;             
+  font-weight:600;            
+  letter-spacing:2px;         
+  color:#C0C8D2;             /* Text ka clr  */
+}
+
+
+/* ---------- 2. HEADER ---------- */
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#090B0F;
+  border-bottom:2px solid #303844;
+  display:grid;
+  grid-template-columns:0.5fr 1fr auto;
+  align-items:center;
+  gap:66px;
+  padding:14px 5.15%;
+}
+.logo{
+  font-family:"Barlow Condensed";
+  font-weight:700;                
+  font-size:23px;             
+  letter-spacing:2px;           
+}
+.logo b{
+  display:inline-block;
+
+  margin-right:10px;           
+  background:#C0C8D2;           
+  color:#090B0F;                 
+  padding:2px 10px;              
+  border-radius:6px;           
+  letter-spacing:0;            
+}
+
+
+.menu a{
+  display:inline-block;           
+  margin-right:22px;            
+  font-size:12px;            
+  font-weight:750;              
+  text-transform:uppercase;     
+  color:#929EAD;                
+}
+.menu a:hover{                  
+  color:#F0F3F7;                
+  font-size:12.5px; 
+  transition-duration:0.5s;
+  transition-timing-function:ease-in-out;
+}
+.menu a.active{                
+  color:#C0C8D2;           
+}
+
+/* search bar */
+
+.search{
+  width:290px;     
+           
+  background:#15191F;           
+  border:1px solid #303844;     
+  border-radius:30px;            
+  padding:4px;                  
+}
+.search input{
+  width:240px;                  
+  height:30px;                  
+  background:none;              
+  border:0;                     
+  outline:none;                 
+  color:#F4F6FA;                
+  padding:6px 12px;         
+}
+.search button{
+  float:right;                  
+  background:#C0C8D2;          
+  border:0;                   
+  color:#090B0F;               
+  width:34px;                   
+  height:34px;                  
+  border-radius:50%;            
+  cursor:pointer;               
+}
+
+
+/* ---------- 3. HERO (home page) ---------- */
+.hero{
+
+  padding:150px 5%;             
+  background:linear-gradient(90deg,#090B0F 35%,rgba(9,11,15,.35)), url("images/hero.jpg") right/cover; 
+}
+.hero-text{
+  max-width:600px;             
+}
+.hero h1{
+  font-size:104px;              
+  margin:14px 0;              
+}
+.hero h1 span{
+  color:#C0C8D2;                  
+}
+.hero p{
+  color:#929EAD;                
+  margin-bottom:28px;           
+}
+.btn{
+  display:inline-block;        
+  background:#C0C8D2;           
+  color:#090B0F;               
+  font-weight:700;              
+  font-size:13px;            
+  padding:14px 22px;            
+  border-radius:6px;           
+}
+.btn:hover{                     
+  background:#F0F3F7;          
+  color:#090B0F;                
+}
+
+
+/* ---------- 4. about ---------- */
+.strip{
+  display:grid;                
+  grid-template-columns:repeat(3,2fr); 
+  gap:10px;                     
+  text-align:center;            
+  padding:30px 5%;              
+  background:#15191F;          
+  border:1px solid #303844; 
+  color:#929EAD;              
+  font-size:13px;               
+}
+.strip b{
+  display:block;               
+  font-family:"Barlow Condensed",sans-serif; 
+  font-size:39px;             
+  color:#F4F6FA;                
+}
+
+
+/* ---------- 5. PAGE LAYOUT ---------- */
+.wrap{
+  padding:2% 5%;              
+}
+.label{
+  display:block;                
+  margin-bottom:8px;            
+}
+h2{
+  font-size:39px;             
+  margin-bottom:25px;          
+}
+.page-title{
+  padding:50px 5% 0;            /* top 50px, left right 5%, botom 0 */
+}
+.page-title h1{
+  font-size: 45px;
+  margin-top:8px;
+}
+.page-title p{
+  color:#929EAD;
+  margin-top:10px;              
+}
+
+
+/* ---------- 6. GRIDS ---------- */
+.grid{
+  display:grid;                 
+  gap:25px;                 
+}
+.tiles{
+  grid-template-columns:repeat(3,1fr); 
+}
+.why{
+  grid-template-columns:repeat(3,1fr); 
+}
+.products{
+  grid-template-columns:repeat(4,1fr); 
+}
+.players{
+  grid-template-columns:repeat(4,1fr); 
+}
+
+
+/* ---------- 7. CATEGORY TILES (home) ---------- */
+.tile, .why div{                /* tile aur why ke andar wale div */
+  background:#15191F;
+  border:1px solid #303844;
+  border-radius:12px;
+  padding:34px 24px;
+}
+.tile:hover{        
+  background: #303844;            
+  border-color:#C0C8D2;
+  transition-duration: 0.5s;
+}
+.tile h3, .why h3{
+  font-size:24px;
+}
+.tile p, .why p{
+  color:#929EAD;
+  font-size:15px;
+}
+
+
+/* ---------- 8. CARDS (products + players) ---------- */
+.card{
+  background:#15191F;
+  border:1px solid #303844;
+  border-radius:12px;
+}
+.card:hover{  
+  background: #23272e;
+  border-color:#C0C8D2;
+  transition-duration: 0.5s;
+}
+.card  img{
+  height:280px;
+  border-radius:12px 12px 0 0;
+  object-fit:cover;
+  background:#15191F;
+}
+.player img{
+  height:240px;
+  object-position:top;
+  border-radius:12px 12px 0 0;
+  object-fit:cover;
+  background:#15191F;
+}
+.info{
+  padding:16px;
+  position:relative;            /* andar wali cheez (price) isi ke hisaab se position hogi */
+}
+.info h3{
+  font-size:21px;             /* naam ka size */
+}
+.info p{
+  color:#929EAD;                /* grey-silver text */
+  font-size:13px;            /* text ka size */
+  margin-top: 6px;               /* upar faasla */
+}
+.info strong{
+  color:#F4F6FA;
+}
+.price{
+  position:absolute;
+  top:16px;
+  right:16px;
+  color:#C0C8D2;
+  font-weight:700;
+}
+.club{
+  margin-top:2px;
+}
+
+/* player stats (Goals / Assists / Apps) */
+.stats{
+  display:grid;               
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;                     
+  margin:12px 0;           
+}
+.stats div{
+  background:#090B0F;
+  border:1px solid #303844;
+  border-radius:8px;
+  text-align:center;
+  font-size:11px;
+  color:#929EAD;
+  padding:8px 2px;
+}
+.stats b{
+  display:block;
+  font-family:"Barlow Condensed";
+  font-size:22px;
+  color:#F4F6FA;
+}
+
+
+/* ---------- 9. SEARCH MESSAGE + FOOTER ---------- */
+#none{
+  display:none;
+  text-align:center;
+  color:#C0C8D2;
+  padding:30px;
+}
+.footer{
+
+  text-align:center;
+  padding:30px 5%;
+  border-top:1px solid #303844;
+  color:#929EAD;
+  font-size:13.6px;
+}
+.footer *{
+  margin-bottom:8px;           
+}
+
+
+
+/* =========================================================
+  12. PRODUCT LINKS + ADD TO CART BUTTON + DETAIL PAGE
+  ========================================================= */
+.card > a{
+  display:block;
+}
+.info h3 a:hover{
+  color:#C0C8D2;
+}
+
+/* Add to Cart*/
+.add-btn{
+  display:block;
+  width:100%;
+  margin-top:12px;
+  padding:10px;   
+  background:#C0C8D2;
+  color:#090B0F;
+  border:0;
+  border-radius:6px;
+  font-weight:700;
+  font-size:12.8px;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.add-btn:hover{ 
+  background:#F0F3F7;
+  color:#090B0F;
+}
+
+/* product detail page */
+.detail{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:start;
+}
+.detail img{
+  border-radius:12px;
+  border:1px solid #303844;
+  height:auto;
+  max-height:520px;
+  object-fit:cover;
+  background:#15191F;
+}
+.detail h1{
+  font-size:66px;
+  margin:8px 0;
+}
+.detail .d-price{
+  color:#C0C8D2;
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:16px;
+}
+.detail p{
+  color:#929EAD; 
+  margin-bottom:16px; 
+}
+.detail ul{
+  color:#929EAD; 
+  margin:0 0 20px 20px; 
+}
+.back{
+  display:inline-block;
+  color:#929EAD;
+  margin-bottom:20px;
+  font-size:13px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+.back:hover{
+  color:#C0C8D2; 
+}
+
+/* order buttons (WhatsApp / Email) */
+.order-btn{
+  display:inline;
+  margin:0 10px 10px 0;
+  padding:14px 24px;
+  border-radius:6px;
+  font-weight:700;  
+  font-size:12px; 
+  text-transform:uppercase; 
+  color:#fff; 
+}
+.order-btn.wa{
+  background:#1f9d55; 
+}
+.order-btn.mail{
+  background:#C0C8D2;
+  color:#090B0F; 
+}
+.order-btn:hover{          
+  background:#F0F3F7;
+  color:#090B0F;
+}
+
+
